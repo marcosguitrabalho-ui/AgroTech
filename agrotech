@@ -1,0 +1,355 @@
+-- =====================================================================
+-- ATIVIDADE PRÁTICA: AUDITORIA DE DADOS E INDICADORES GERENCIAIS
+-- Empresa: AgroTech Solutions
+-- Script Consolidado e Corrigido (Sem Erro 1175)
+-- =====================================================================
+
+CREATE DATABASE IF NOT EXISTS agropecuaria_db;
+USE agropecuaria_db;
+
+DROP TABLE IF EXISTS tb_vendas_agro;
+
+CREATE TABLE tb_vendas_agro (
+    id INT PRIMARY KEY,
+    produto VARCHAR(100),
+    categoria VARCHAR(50),
+    fornecedor VARCHAR(100),
+    estado VARCHAR(50),
+    quantidade INT,
+    valor_unitario DECIMAL(10,2),
+    data_venda DATE,
+    estoque BOOLEAN
+);
+
+-- Carga dos dados fornecidos
+INSERT INTO tb_vendas_agro
+(id, produto, categoria, fornecedor, estado, quantidade, valor_unitario, data_venda, estoque)
+VALUES
+(1, 'Milho Safrinha', 'Grãos', 'AgroSul', 'PR', 120, 89.90, '2025-01-10', true),
+(2, 'Soja Premium', 'Grãos', 'Campo Verde', 'MT', 200, 145.50, '2025-01-15', true),
+(3, 'Ração Bovina 25kg', 'Rações', 'NutriCampo', 'SC', 80, 110.00, '2025-01-18', true),
+(4, 'Fertilizante NPK', 'Fertilizantes', 'AgroMax', 'GO', 50, 320.75, '2025-01-22', false),
+(5, 'Herbicida ForteMax', 'Defensivos', 'BioPlant', 'MS', 30, 450.00, '2025-01-25', true),
+(6, 'Calcário Agrícola', 'Minerais', 'Solo Forte', 'PR', 300, 45.90, '2025-01-27', true),
+(7, 'Semente de Trigo', 'Sementes', 'AgroSul', 'RS', 90, 99.99, '2025-02-01', false),
+(8, 'Inseticida Power', 'Defensivos', 'Campo Verde', 'MT', 25, 599.00, '2025-02-03', true),
+(9, 'Farelo de Soja', 'Rações', 'NutriCampo', 'SC', 110, 76.50, '2025-02-05', true),
+(10, 'Adubo Orgânico', 'Fertilizantes', 'BioPlant', 'SP', 60, 180.00, '2025-02-08', true),
+(11, 'Milheto', 'Sementes', 'AgroSul', 'GO', 70, 88.80, '2025-02-10', false),
+(12, 'Sal Mineral Bovino', 'Minerais', 'NutriCampo', 'MG', 95, 67.40, '2025-02-12', true),
+(13, 'Soja Convencional', 'Grãos', 'Campo Verde', 'MT', 180, 139.00, '2025-02-15', true),
+(14, 'Ração Suína 20kg', 'Rações', 'NutriCampo', 'SC', 55, 98.00, '2025-02-17', false),
+(15, 'Fungicida Max', 'Defensivos', 'AgroMax', 'PR', 22, 799.90, '2025-02-20', true),
+(16, 'Semente de Aveia', 'Sementes', 'AgroSul', 'RS', 65, 72.30, '2025-02-22', true),
+(17, 'Ureia Agrícola', 'Fertilizantes', 'Solo Forte', 'GO', 140, 210.00, '2025-02-25', true),
+(18, 'Milho Híbrido', 'Grãos', 'Campo Verde', 'MS', 210, 155.90, '2025-03-01', false),
+(19, 'Ração Equina', 'Rações', 'NutriCampo', 'SP', 40, 132.75, '2025-03-04', true),
+(20, 'Herbicida Select', 'Defensivos', 'BioPlant', 'MT', 28, 499.90, '2025-03-06', true),
+(21, 'Calcário Premium', 'Minerais', 'Solo Forte', 'PR', 310, 55.50, '2025-03-08', true),
+(22, 'Semente de Pastagem', 'Sementes', 'AgroSul', 'GO', 85, 120.00, '2025-03-10', false),
+(23, 'Soja Exportação', 'Grãos', 'Campo Verde', 'MT', 260, 160.00, '2025-03-12', true),
+(24, 'Fertilizante Potássico', 'Fertilizantes', 'AgroMax', 'MS', 48, 420.00, '2025-03-14', true),
+(25, 'Inseticida Ultra', 'Defensivos', 'BioPlant', 'SP', 18, 890.00, '2025-03-16', false),
+(26, 'Ração Avícola', 'Rações', 'NutriCampo', 'SC', 130, 89.50, '2025-03-18', true),
+(27, 'Milho Orgânico', 'Grãos', 'AgroSul', 'PR', 95, 110.00, '2025-03-20', true),
+(28, 'Adubo Nitrogenado', 'Fertilizantes', 'Solo Forte', 'GO', 75, 275.00, '2025-03-22', true),
+(29, 'Semente de Arroz', 'Sementes', 'Campo Verde', 'RS', 60, 140.00, '2025-03-24', false),
+(30, 'Fungicida Premium', 'Defensivos', 'AgroMax', 'MT', 15, 950.00, '2025-03-26', true),
+(31, 'Farelo Bovino', 'Rações', 'NutriCampo', 'MG', 120, 82.30, '2025-03-28', true),
+(32, 'Soja Safra 2025', 'Grãos', 'Campo Verde', 'MS', 230, 150.00, '2025-03-30', false),
+(33, 'Calcário Fino', 'Minerais', 'Solo Forte', 'PR', 340, 42.00, '2025-04-01', true),
+(34, 'Herbicida AgroPlus', 'Defensivos', 'BioPlant', 'GO', 26, 620.00, '2025-04-03', true),
+(35, 'Ração Premium Bovina', 'Rações', 'NutriCampo', 'SC', 88, 145.00, '2025-04-05', false),
+(36, 'Semente de Feijão', 'Sementes', 'AgroSul', 'PR', 77, 115.90, '2025-04-07', true),
+(37, 'Milho Tradicional', 'Grãos', 'Campo Verde', 'MT', 170, 100.00, '2025-04-10', true),
+(38, 'Fertilizante Especial', 'Fertilizantes', 'AgroMax', 'SP', 54, 380.00, '2025-04-12', true),
+(39, 'Inseticida Verde', 'Defensivos', 'BioPlant', 'MS', 19, 720.00, '2025-04-15', false),
+(40, 'Sal Mineral Premium', 'Minerais', 'Solo Forte', 'MG', 105, 92.00, '2025-04-18', true),
+(41, 'Ração Ovina', 'Rações', 'NutriCampo', 'RS', 66, 118.00, '2025-04-20', true),
+(42, 'Soja Natural', 'Grãos', 'Campo Verde', 'GO', 190, 148.00, '2025-04-22', false),
+(43, 'Semente Especial', 'Sementes', 'AgroSul', 'PR', 59, 132.50, '2025-04-24', true),
+(44, 'Fungicida Rural', 'Defensivos', 'AgroMax', 'MT', 24, 845.00, '2025-04-26', true),
+(45, 'Adubo Premium', 'Fertilizantes', 'Solo Forte', 'SC', 81, 299.90, '2025-04-28', false),
+(46, 'Milho Exportação', 'Grãos', 'Campo Verde', 'MS', 250, 170.00, '2025-05-01', true),
+(47, 'Ração Campo Forte', 'Rações', 'NutriCampo', 'GO', 74, 136.40, '2025-05-03', true),
+(48, 'Calcário Rural', 'Minerais', 'Solo Forte', 'PR', 330, 48.90, '2025-05-05', false),
+(49, 'Herbicida Platinum', 'Defensivos', 'BioPlant', 'SP', 17, 980.00, '2025-05-07', true),
+(50, 'Semente Premium', 'Sementes', 'AgroSul', 'RS', 68, 155.00, '2025-05-10', true),
+(51, 'Milho Safrinha', 'Grãos', 'AgroSul', 'PR', 120, 89.90, '2025-05-12', true),
+(52, 'Soja Premium', 'Grãos', 'Campo Verde', 'MT', 200, 145.50, '2025-05-12', true),
+(53, 'Ração Bovina 25kg', 'Rações', 'NutriCampo', 'SC', 80, 110.00, '2025-05-12', true),
+(54, 'Milhho Safrinha', 'Grãos', 'AgroSul', 'PR', 95, 88.00, '2025-05-13', true),
+(55, 'Sojjja Premium', 'Grãos', 'Campo Verde', 'MT', 180, 140.00, '2025-05-13', true),
+(56, 'Racão Bovina 25kg', 'Rações', 'NutriCampo', 'SC', 70, 105.00, '2025-05-13', true),
+(57, 'Fertilizanti NPK', 'Fertilizantes', 'AgroMax', 'GO', 45, 310.00, '2025-05-13', false),
+(58, 'Insetcida Power', 'Defensivos', 'Campo Verde', 'MT', 20, 580.00, '2025-05-13', true),
+(59, 'Milho Híbrido', 'Grãos', 'Campo Vrede', 'MS', 190, 150.00, '2025-05-14', true),
+(60, 'Ração Equina', 'Rações', 'NutriCamp', 'SP', 38, 130.00, '2025-05-14', true),
+(61, 'Herbicida Select', 'Defensivos', 'Bio Planti', 'MT', 27, 495.00, '2025-05-14', true),
+(62, 'Soja Exportação', 'Grãos', 'Campo Verde', 'MT', 250, 1.99, '2025-05-15', true),
+(63, 'Fungicida Premium', 'Defensivos', 'AgroMax', 'MT', 12, 99999.99, '2025-05-15', true),
+(64, 'Calcário Premium', 'Minerais', 'Solo Forte', 'PR', 300, -45.00, '2025-05-15', true),
+(65, 'Adubo Nitrogenado', 'Fertilizantes', 'Solo Forte', 'GO', 70, 0.00, '2025-05-15', true),
+(66, 'Milho Tradicional', 'Grãos', 'Campo Verde', 'MT', -10, 100.00, '2025-05-16', true),
+(67, 'Ração Ovina', 'Rações', 'NutriCampo', 'RS', 0, 118.00, '2025-05-16', true),
+(68, 'Semente Especial', 'Sementes', 'AgroSul', 'PARANA', 59, 132.50, '2025-05-16', true),
+(69, 'Herbicida Platinum', 'Defensivos', 'BioPlant', 'SÃO PAULO', 17, 980.00, '2025-05-16', true),
+(70, 'Milho Exportação', 'Graos', 'Campo Verde', 'MS', 250, 170.00, '2025-05-17', true),
+(71, 'Ração Campo Forte', 'Racao', 'NutriCampo', 'GO', 74, 136.40, '2025-05-17', true),
+(72, 'Calcário Rural', 'Minerais', 'Solo Forte', 'PR', 330, 48.90, '2035-01-01', false),
+(73, 'Semente Premium', 'Sementes', 'AgroSul', 'RS', 68, 155.00, '2028-12-30', true),
+(74, 'XXXXX', 'ERRO', 'DESCONHECIDO', 'XX', -999, -500.00, '2040-01-01', false),
+(75, 'TESTE PRODUTO', 'TESTE', 'TESTE', 'TT', 99999, 999999.99, '2099-01-01', true);
+
+
+-- =====================================================================
+-- CORREÇÃO PARA O ERRO 1175 (Desativa o modo seguro de update do MySQL)
+-- =====================================================================
+SET SQL_SAFE_UPDATES = 0;
+
+
+-- LIMPEZA E TRATAMENTO DE DADOS
+
+
+
+SELECT * FROM tb_vendas_agro 
+WHERE (produto = 'Milho Safrinha' AND id > 1)
+   OR (produto = 'Soja Premium' AND id > 2)
+   OR (produto = 'Ração Bovina 25kg' AND id > 3);
+
+DELETE FROM tb_vendas_agro 
+WHERE id IN (
+    SELECT id FROM (
+        SELECT id, ROW_NUMBER() OVER (PARTITION BY produto ORDER BY id ASC) as rn
+        FROM tb_vendas_agro
+        WHERE produto IN ('Milho Safrinha', 'Soja Premium', 'Ração Bovina 25kg')
+    ) t WHERE rn > 1
+);
+
+
+SELECT * FROM tb_vendas_agro 
+WHERE produto IN ('Milhho Safrinha', 'Sojjja Premium', 'Racão Bovina 25kg', 'Fertilizanti NPK', 'Insetcida Power');
+
+UPDATE tb_vendas_agro SET produto = 'Milho Safrinha' WHERE produto = 'Milhho Safrinha';
+UPDATE tb_vendas_agro SET produto = 'Soja Premium' WHERE produto = 'Sojjja Premium';
+UPDATE tb_vendas_agro SET produto = 'Ração Bovina 25kg' WHERE produto = 'Racão Bovina 25kg';
+UPDATE tb_vendas_agro SET produto = 'Fertilizante NPK' WHERE produto = 'Fertilizanti NPK';
+UPDATE tb_vendas_agro SET produto = 'Inseticida Power' WHERE produto = 'Insetcida Power';
+
+
+SELECT * FROM tb_vendas_agro 
+WHERE fornecedor IN ('Campo Vrede', 'NutriCamp', 'Bio Planti');
+
+UPDATE tb_vendas_agro SET fornecedor = 'Campo Verde' WHERE fornecedor = 'Campo Vrede';
+UPDATE tb_vendas_agro SET fornecedor = 'NutriCampo' WHERE fornecedor = 'NutriCamp';
+UPDATE tb_vendas_agro SET fornecedor = 'BioPlant' WHERE fornecedor = 'Bio Planti';
+
+
+SELECT * FROM tb_vendas_agro 
+WHERE (produto = 'Soja Exportação' AND valor_unitario < 10.00)
+   OR (produto = 'Fungicida Premium' AND valor_unitario > 1000.00)
+   OR (produto = 'Calcário Premium' AND valor_unitario < 0)
+   OR (produto = 'Adubo Nitrogenado' AND valor_unitario = 0);
+
+UPDATE tb_vendas_agro SET valor_unitario = 160.00 WHERE produto = 'Soja Exportação' AND valor_unitario < 10.00;
+UPDATE tb_vendas_agro SET valor_unitario = 950.00 WHERE produto = 'Fungicida Premium' AND valor_unitario > 1000.00;
+UPDATE tb_vendas_agro SET valor_unitario = 55.50 WHERE produto = 'Calcário Premium' AND valor_unitario < 0;
+UPDATE tb_vendas_agro SET valor_unitario = 275.00 WHERE produto = 'Adubo Nitrogenado' AND valor_unitario = 0;
+
+
+SELECT * FROM tb_vendas_agro 
+WHERE (produto = 'Milho Tradicional' AND quantidade < 0)
+   OR (produto = 'Ração Ovina' AND quantidade = 0);
+
+
+UPDATE tb_vendas_agro SET quantidade = 170 WHERE produto = 'Milho Tradicional' AND quantidade < 0;
+UPDATE tb_vendas_agro SET quantidade = 66 WHERE produto = 'Ração Ovina' AND quantidade = 0;
+
+
+SELECT * FROM tb_vendas_agro 
+WHERE estado IN ('PARANA', 'SÃO PAULO');
+
+UPDATE tb_vendas_agro SET estado = 'PR' WHERE estado = 'PARANA';
+UPDATE tb_vendas_agro SET estado = 'SP' WHERE estado = 'SÃO PAULO';
+
+
+SELECT * FROM tb_vendas_agro 
+WHERE categoria IN ('Graos', 'Racao');
+
+UPDATE tb_vendas_agro SET categoria = 'Grãos' WHERE categoria = 'Graos';
+UPDATE tb_vendas_agro SET categoria = 'Rações' WHERE categoria = 'Racao';
+
+
+SELECT * FROM tb_vendas_agro 
+WHERE data_venda > '2025-12-31';
+
+DELETE FROM tb_vendas_agro 
+WHERE data_venda > '2025-12-31';
+
+
+SELECT * FROM tb_vendas_agro 
+WHERE produto IN ('XXXXX', 'TESTE PRODUTO')
+   OR categoria IN ('ERRO', 'TESTE')
+   OR fornecedor IN ('DESCONHECIDO', 'TESTE');
+
+DELETE FROM tb_vendas_agro 
+WHERE produto IN ('XXXXX', 'TESTE PRODUTO')
+   OR categoria IN ('ERRO', 'TESTE')
+   OR fornecedor IN ('DESCONHECIDO', 'TESTE');
+
+
+SELECT * FROM tb_vendas_agro 
+WHERE categoria = 'Defensivos' AND valor_unitario > 800.00;
+
+UPDATE tb_vendas_agro 
+SET estoque = false 
+WHERE categoria = 'Defensivos' AND valor_unitario > 800.00;
+
+
+-- RELATÓRIO GERENCIAL DA AGROTECH SOLUTIONS
+
+
+
+SELECT COUNT(*) AS total_produtos_disponiveis 
+FROM tb_vendas_agro 
+WHERE estoque = true;
+
+
+SELECT fornecedor, COUNT(*) AS quantidade_registros 
+FROM tb_vendas_agro 
+GROUP BY fornecedor 
+ORDER BY quantidade_registros DESC;
+
+
+SELECT produto, categoria, valor_unitario, estado 
+FROM tb_vendas_agro 
+ORDER BY valor_unitario DESC 
+LIMIT 10;
+
+
+SELECT categoria, ROUND(AVG(valor_unitario), 2) AS valor_unitario_medio 
+FROM tb_vendas_agro 
+GROUP BY categoria;
+
+
+SELECT estado, COUNT(*) AS quantidade_registros 
+FROM tb_vendas_agro 
+GROUP BY estado 
+ORDER BY quantidade_registros DESC;
+
+
+SELECT produto, categoria, quantidade, valor_unitario, estado 
+FROM tb_vendas_agro 
+WHERE categoria IN ('Sementes', 'Grãos') AND estoque = true;
+
+
+SELECT produto, quantidade, estado 
+FROM tb_vendas_agro 
+WHERE quantidade > 200 
+ORDER BY quantidade DESC;
+
+
+SELECT ROUND(SUM(quantidade * valor_unitario), 2) AS valor_potencial_total 
+FROM tb_vendas_agro 
+WHERE estoque = true;
+
+
+SELECT categoria, COUNT(*) AS registros_indisponiveis 
+FROM tb_vendas_agro 
+WHERE estoque = false 
+GROUP BY categoria 
+HAVING COUNT(*) > 0;
+
+
+SELECT produto, categoria, data_venda, valor_unitario, estado 
+FROM tb_vendas_agro 
+WHERE data_venda BETWEEN '2025-03-01' AND '2025-05-31' 
+ORDER BY data_venda ASC;
+
+
+-- CRIAÇÃO DE KPIS DA AGROTECH SOLUTIONS
+
+
+-- 01
+SELECT 
+    ROUND(
+        (SUM(CASE WHEN estoque = true THEN 1 ELSE 0 END) * 100.0) / 
+        NULLIF(COUNT(*), 0), 2
+    ) AS taxa_disponibilidade_percentual
+FROM tb_vendas_agro;
+
+-- 02
+SELECT 
+    ROUND(SUM(quantidade * valor_unitario), 2) AS valor_potencial_ativo
+FROM tb_vendas_agro
+WHERE estoque = true;
+
+-- 03
+SELECT 
+    fornecedor,
+    COUNT(*) AS total_registros,
+    ROUND((COUNT(*) * 100.0) / (SELECT COUNT(*) FROM tb_vendas_agro), 2) AS participacao_percentual
+FROM tb_vendas_agro
+GROUP BY fornecedor
+ORDER BY participacao_percentual DESC;
+
+-- 04
+SELECT 
+    categoria,
+    ROUND(AVG(valor_unitario), 2) AS preco_medio
+FROM tb_vendas_agro
+GROUP BY categoria
+ORDER BY preco_medio DESC;
+
+-- 05
+SELECT 
+    c.categoria,
+    SUM(CASE WHEN c.estoque = false THEN 1 ELSE 0 END) AS indisponiveis,
+    COUNT(*) AS total_categoria,
+    ROUND(
+        (SUM(CASE WHEN c.estoque = false THEN 1 ELSE 0 END) * 100.0) / 
+        NULLIF(COUNT(*), 0), 2
+    ) AS taxa_indisponibilidade_percentual
+FROM tb_vendas_agro c
+GROUP BY c.categoria
+HAVING SUM(CASE WHEN c.estoque = false THEN 1 ELSE 0 END) > 0
+ORDER BY taxa_indisponibilidade_percentual DESC;
+
+-- 06
+SELECT 
+    estado,
+    SUM(quantidade) AS volume_total_fisico
+FROM tb_vendas_agro
+GROUP BY estado
+ORDER BY volume_total_fisico DESC;
+
+-- 07
+SELECT 
+    estado,
+    ROUND(SUM(quantidade * valor_unitario), 2) AS valor_potencial_estado
+FROM tb_vendas_agro
+WHERE estoque = true
+GROUP BY estado
+ORDER BY valor_potencial_estado DESC;
+
+-- 08
+SELECT 
+    ROUND(MIN(valor_unitario), 2) as menor_preco,
+    ROUND(MAX(valor_unitario), 2) as maior_preco,
+    ROUND(MAX(valor_unitario) - MIN(valor_unitario), 2) as amplitude_preco
+FROM tb_vendas_agro;
+
+-- 09
+SELECT 
+    estado,
+    COUNT(*) as qtd_registros,
+    ROUND((COUNT(*) * 100.0) / (SELECT COUNT(*) FROM tb_vendas_agro), 2) as percentual_participacao
+FROM tb_vendas_agro
+GROUP BY estado
+ORDER BY percentual_participacao DESC;
+
+-- 10
+SELECT 
+    ROUND(SUM(quantidade * valor_unitario) / NULLIF(SUM(CASE WHEN estoque = true THEN 1 ELSE 0 END), 0), 2) AS valor_potencial_medio_registro
+FROM tb_vendas_agro
+WHERE estoque = true;
